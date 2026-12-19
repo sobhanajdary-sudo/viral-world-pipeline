@@ -1,0 +1,56 @@
+name: VIRAL WORLD pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Folder under content/ (e.g. episode-001)"
+        required: true
+        default: "episode-001"
+        type: string
+      publish:
+        description: "Upload publicly after all quality gates (requires OAuth secrets)"
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Validate editorial metadata
+        run: python scripts/validate_story.py --story "content/${{ inputs.episode }}/story.json"
+      - name: Build Short
+        run: python scripts/build_short.py --input "content/${{ inputs.episode }}" --output "dist/${{ inputs.episode }}.mp4"
+      - name: Technical quality control
+        run: python scripts/qc.py --video "dist/${{ inputs.episode }}.mp4" --story "content/${{ inputs.episode }}/story.json"
+      - name: Upload publicly (explicit opt-in only)
+        if: inputs.publish == true
+        env:
+          ALLOW_PUBLIC_UPLOAD: "true"
+          STORY_JSON: "content/${{ inputs.episode }}/story.json"
+          VIDEO_FILE: "dist/${{ inputs.episode }}.mp4"
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/upload_youtube.py
+      - name: Save rendered video and QC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-world-${{ inputs.episode }}
+          path: |
+            dist/
+            qc.json
+          if-no-files-found: ignore
+          retention-days: 7
