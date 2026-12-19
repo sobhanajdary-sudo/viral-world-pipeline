@@ -13,5 +13,5 @@ for path,url in ((model,base+a.model),(config,base+a.model+".json")):
         req=urllib.request.Request(url,headers={"User-Agent":"VIRAL-WORLD/1.0"})
         with urllib.request.urlopen(req,timeout=120) as response, path.open("wb") as out: out.write(response.read())
 root.mkdir(parents=True,exist_ok=True); output=root/"narration.wav"
-subprocess.run([piper,"--model",str(model),"--config",str(config),"--output_file",str(output)],input=script,text=True,check=True)
+subprocess.run([piper,"--model",str(model),"--output_file",str(output)],input=script,text=True,check=True)
 print(f"Narration generated: {output}")
