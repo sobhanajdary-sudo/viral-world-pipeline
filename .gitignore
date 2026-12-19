@@ -4,9 +4,11 @@
 client_secret*.json
 token*.json
 credentials*.json
+models/
 content/*/narration.wav
 content/*/scenes/*
 dist/
+qc.json
 __pycache__/
 *.pyc
 .DS_Store

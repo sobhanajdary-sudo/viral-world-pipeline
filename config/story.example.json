@@ -6,35 +6,10 @@
   "category_id": "27",
   "language": "en",
   "target_duration_seconds": 52,
-  "made_for_kids": null,
-  "script": "Replace with the complete English narration transcript.",
-  "facts": [
-    {
-      "claim": "A specific factual claim used in the narration.",
-      "sources": [
-        {
-          "title": "Primary source title",
-          "url": "https://example.org/source",
-          "publisher": "Publisher",
-          "published_at": "YYYY-MM-DD",
-          "checked_at": "YYYY-MM-DD"
-        }
-      ]
-    }
-  ],
-  "media": [
-    {
-      "file": "scenes/01.jpg",
-      "source_url": "https://example.org/media",
-      "creator": "Creator or institution",
-      "license": "CC0 / Public Domain / exact license",
-      "license_url": "https://example.org/license"
-    }
-  ],
-  "editorial_review": {
-    "fact_checked": false,
-    "rights_checked": false,
-    "privacy_checked": false,
-    "misleading_content_checked": false
-  }
+  "made_for_kids": false,
+  "script": "Replace this example with a fully researched English narration of approximately 100 to 135 words. Do not publish this placeholder.",
+  "facts": [{"claim":"A specific factual claim used in the narration.","sources":[{"title":"Primary source title","url":"https://example.org/source","publisher":"Publisher","published_at":"YYYY-MM-DD","checked_at":"YYYY-MM-DD"}]}],
+  "media_queries": ["specific visual subject related to the story"],
+  "media": [],
+  "editorial_review": {"fact_checked":false,"rights_checked":false,"privacy_checked":false,"misleading_content_checked":false,"script_checked":false}
 }

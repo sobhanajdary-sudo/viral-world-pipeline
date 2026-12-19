@@ -1,58 +1,42 @@
-# VIRAL WORLD — Shorts Production Pipeline
+# VIRAL WORLD — Free-first Shorts pipeline
 
-A free-first, quality-gated workflow for producing 45–60 second English YouTube Shorts in vertical 9:16 format.
+A quality-gated workflow for 45–60 second English YouTube Shorts (1080×1920).
 
-## Current status
-- Repository scaffold and validation tools.
-- FFmpeg-based assembly from licensed scene images and a recorded/TTS narration WAV.
-- Automated technical QC (duration, aspect ratio, audio stream, file integrity).
-- Optional YouTube upload step, explicitly disabled by default and blocked unless QC and all required metadata/OAuth secrets are present.
-- No paid APIs, credit-based generators, or paid runners are used by this workflow.
+## Implemented
+- GitHub Actions manual workflow; publishing defaults to **off**.
+- Editorial validation fails closed on placeholder scripts, missing sources, unknown Made for Kids status, missing media files, unsupported licenses, or unchecked review gates.
+- English narration generation using the open-source Piper TTS engine and a downloadable US English voice.
+- Wikimedia Commons media retrieval restricted to Public Domain, CC0, CC BY 4.0, and CC BY-SA 4.0. Source, creator, license, and license URL are recorded.
+- FFmpeg-based vertical video assembly.
+- Technical QC for runtime, dimensions, audio, file integrity, language, and explicit Made for Kids metadata.
+- YouTube upload only after manual workflow opt-in, successful QC, complete editorial checks, and OAuth secrets.
 
-**Not yet automated:** research, fact verification, script writing, English TTS generation, licensed media acquisition, and the first OAuth authorization. The pipeline does not pretend these steps are complete.
+## Not yet autonomous
+- Episode scripts and factual claims still require research and human verification.
+- Editorial review flags must only be set after the corresponding review is actually completed.
+- Current episode-001 is intentionally a placeholder and will fail validation.
+- OAuth authorization and GitHub Actions secrets are not confirmed.
+- Scheduled twice-daily production and publishing are not enabled until research, editorial review, OAuth, and a successful end-to-end test are complete.
 
-## Input layout
-For a video named `episode-001`:
-```
-content/episode-001/
-  story.json
-  narration.wav
-  scenes/
-    01.jpg
-    02.jpg
-    03.jpg
-```
-Every scene must be owned by you, public domain, or used under a license that permits this use. Record source and license information in `story.json`.
+## Prepare an episode
+Copy config/story.example.json into content/<episode>/story.json, then replace every placeholder:
+1. Write an accurate English script (roughly 100–135 words).
+2. Add each factual claim with credible source title, publisher, HTTPS URL, and checked date.
+3. Add specific media_queries for the visuals required.
+4. Decide made_for_kids explicitly based on intended audience and content.
+5. Complete editorial review only after checking facts, rights, privacy, misleading claims, and script.
+6. Run the workflow with publish=false first. Review the generated artifact and QC report.
 
-Copy `config/story.example.json` and replace all example values. Do not use placeholder sources in a real publication.
+## GitHub Actions secrets
+For future upload, add:
+- YOUTUBE_CLIENT_ID
+- YOUTUBE_CLIENT_SECRET
+- YOUTUBE_REFRESH_TOKEN
 
-## Run locally
-Requirements: Python 3.11+, FFmpeg, ffprobe.
-```bash
-python scripts/validate_story.py --story content/episode-001/story.json
-python scripts/build_short.py --input content/episode-001 --output dist/episode-001.mp4
-python scripts/qc.py --video dist/episode-001.mp4 --story content/episode-001/story.json
-```
+Never commit credentials or send them in chat. YouTube upload requires OAuth 2.0 with youtube.upload scope; an API key alone cannot upload.
 
-## GitHub Actions
-Open **Actions → VIRAL WORLD pipeline → Run workflow**. Video building and publishing are separate opt-in inputs. Publishing is off by default.
+## Free-use and licensing
+The workflow uses the standard Ubuntu GitHub-hosted runner and open-source tools. External services, bandwidth, and account quotas may still have limits. Wikimedia Commons search results are filtered by declared license metadata, but the editor must verify the original file page and license terms before approving publication. Piper voice-model terms must also be reviewed before commercial use.
 
-For upload, configure these repository Actions secrets:
-- `YOUTUBE_CLIENT_ID`
-- `YOUTUBE_CLIENT_SECRET`
-- `YOUTUBE_REFRESH_TOKEN`
-
-The OAuth app must be authorized by the channel owner with the `youtube.upload` scope. Never commit credentials or send tokens in chat. YouTube upload requires OAuth 2.0; an API key alone cannot publish videos.
-
-The upload script requires `qc.json` with `passed: true`, a fully validated story, and an explicit `made_for_kids` boolean. It uploads as **public** only when the workflow's publish input is deliberately enabled.
-
-## Quality and safety gates
-- Runtime must be 45–60 seconds.
-- Output must be 1080×1920 with an audio stream.
-- Story must include factual sources and media license/source records.
-- Unknown Made for Kids status blocks upload.
-- Upload is never triggered by a normal push.
-- No credentials, private user data, or copyrighted music should be committed.
-
-## Free-use note
-This repository is public. GitHub documents standard GitHub-hosted runner usage in public repositories as free; larger runners and external services may still cost money. This workflow uses only the standard Ubuntu runner and does not call paid generation services.
+## Safety
+No scheduled or automatic public upload is enabled. Do not enable public publishing until a full test passes and the channel owner has completed OAuth authorization. Keep tokens out of source control and logs.

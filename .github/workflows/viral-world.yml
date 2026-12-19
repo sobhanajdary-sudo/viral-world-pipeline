@@ -8,33 +8,42 @@ on:
         default: "episode-001"
         type: string
       publish:
-        description: "Upload publicly after all quality gates (requires OAuth secrets)"
+        description: "Upload publicly after all quality gates and OAuth setup"
         required: true
         default: false
         type: boolean
 permissions:
   contents: read
+concurrency:
+  group: viral-world-${{ github.ref }}-${{ inputs.episode }}
+  cancel-in-progress: false
 jobs:
   build-and-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install FFmpeg and Python packages
+          cache: pip
+      - name: Install FFmpeg and free production dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Validate editorial metadata
+      - name: Fetch documented open-license media
+        run: python scripts/fetch_commons_media.py --input "content/${{ inputs.episode }}"
+      - name: Generate English narration with Piper
+        run: python scripts/generate_narration.py --input "content/${{ inputs.episode }}"
+      - name: Validate editorial metadata and asset rights
         run: python scripts/validate_story.py --story "content/${{ inputs.episode }}/story.json"
-      - name: Build Short
+      - name: Build vertical Short
         run: python scripts/build_short.py --input "content/${{ inputs.episode }}" --output "dist/${{ inputs.episode }}.mp4"
       - name: Technical quality control
         run: python scripts/qc.py --video "dist/${{ inputs.episode }}.mp4" --story "content/${{ inputs.episode }}/story.json"
-      - name: Upload publicly (explicit opt-in only)
+      - name: Upload publicly (manual opt-in only)
         if: inputs.publish == true
         env:
           ALLOW_PUBLIC_UPLOAD: "true"
