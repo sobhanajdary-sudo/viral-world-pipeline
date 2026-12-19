@@ -1,0 +1,40 @@
+{
+  "id": "episode-001",
+  "title": "A verified, curiosity-driven title",
+  "description": "A concise description with source credits.",
+  "tags": ["science", "facts", "shorts"],
+  "category_id": "27",
+  "language": "en",
+  "target_duration_seconds": 52,
+  "made_for_kids": null,
+  "script": "Replace with the complete English narration transcript.",
+  "facts": [
+    {
+      "claim": "A specific factual claim used in the narration.",
+      "sources": [
+        {
+          "title": "Primary source title",
+          "url": "https://example.org/source",
+          "publisher": "Publisher",
+          "published_at": "YYYY-MM-DD",
+          "checked_at": "YYYY-MM-DD"
+        }
+      ]
+    }
+  ],
+  "media": [
+    {
+      "file": "scenes/01.jpg",
+      "source_url": "https://example.org/media",
+      "creator": "Creator or institution",
+      "license": "CC0 / Public Domain / exact license",
+      "license_url": "https://example.org/license"
+    }
+  ],
+  "editorial_review": {
+    "fact_checked": false,
+    "rights_checked": false,
+    "privacy_checked": false,
+    "misleading_content_checked": false
+  }
+}
