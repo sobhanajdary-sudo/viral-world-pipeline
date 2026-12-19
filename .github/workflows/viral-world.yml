@@ -33,16 +33,35 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: Validate episode path
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          if [[ ! "$EPISODE" =~ ^episode-[a-zA-Z0-9_-]+$ ]]; then
+            echo "Invalid episode folder name."
+            exit 1
+          fi
+          test -f "content/$EPISODE/story.json"
       - name: Fetch documented open-license media
-        run: python scripts/fetch_commons_media.py --input "content/${{ inputs.episode }}"
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python scripts/fetch_commons_media.py --input "content/$EPISODE"
       - name: Generate English narration with Piper
-        run: python scripts/generate_narration.py --input "content/${{ inputs.episode }}"
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python scripts/generate_narration.py --input "content/$EPISODE"
       - name: Validate editorial metadata and asset rights
-        run: python scripts/validate_story.py --story "content/${{ inputs.episode }}/story.json"
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python scripts/validate_story.py --story "content/$EPISODE/story.json"
       - name: Build vertical Short
-        run: python scripts/build_short.py --input "content/${{ inputs.episode }}" --output "dist/${{ inputs.episode }}.mp4"
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python scripts/build_short.py --input "content/$EPISODE" --output "dist/$EPISODE.mp4"
       - name: Technical quality control
-        run: python scripts/qc.py --video "dist/${{ inputs.episode }}.mp4" --story "content/${{ inputs.episode }}/story.json"
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: python scripts/qc.py --video "dist/$EPISODE.mp4" --story "content/$EPISODE/story.json"
       - name: Upload publicly (manual opt-in only)
         if: inputs.publish == true
         env:
