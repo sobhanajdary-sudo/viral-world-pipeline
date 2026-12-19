@@ -1,0 +1,12 @@
+.env
+*.pem
+*.key
+client_secret*.json
+token*.json
+credentials*.json
+content/*/narration.wav
+content/*/scenes/*
+dist/
+__pycache__/
+*.pyc
+.DS_Store
