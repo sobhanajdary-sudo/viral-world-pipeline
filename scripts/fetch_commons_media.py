@@ -28,7 +28,11 @@ for query in queries:
     req=urllib.request.Request(image_url,headers=headers)
     with urllib.request.urlopen(req,timeout=90) as r,dest.open("wb") as out: out.write(r.read())
     license_url=clean(meta.get("LicenseUrl",{}).get("value",""))
-    if not license_url.startswith("https://"): dest.unlink(missing_ok=True); sys.exit("Missing HTTPS license URL for "+page["title"])
+    if not license_url.startswith("https://"):
+        if lic=="cc0": license_url="https://creativecommons.org/publicdomain/zero/1.0/"
+        elif lic=="public domain": license_url="https://commons.wikimedia.org/wiki/Commons:Licensing"
+        else:
+            dest.unlink(missing_ok=True); sys.exit("Missing HTTPS license URL for "+page["title"])
     existing.append({"file":"scenes/"+filename,"source_url":source,"creator":clean(meta.get("Artist",{}).get("value","Unknown creator")) or "Unknown creator","license":lic,"license_url":license_url,"query":str(query)})
     seen.add(source); time.sleep(1)
 story_path.write_text(json.dumps(story,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
