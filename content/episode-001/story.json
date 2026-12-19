@@ -1,0 +1,23 @@
+{
+  "id": "episode-001",
+  "title": "Replace with verified English title",
+  "description": "Replace with a concise description and source credits.",
+  "tags": [
+    "science",
+    "facts",
+    "shorts"
+  ],
+  "category_id": "27",
+  "language": "en",
+  "target_duration_seconds": 52,
+  "made_for_kids": null,
+  "script": "Replace with the complete English narration transcript.",
+  "facts": [],
+  "media": [],
+  "editorial_review": {
+    "fact_checked": false,
+    "rights_checked": false,
+    "privacy_checked": false,
+    "misleading_content_checked": false
+  }
+}
