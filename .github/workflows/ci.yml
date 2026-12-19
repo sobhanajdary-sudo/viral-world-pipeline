@@ -25,6 +25,8 @@ jobs:
               json.loads(path.read_text(encoding="utf-8"))
               print("Valid JSON:", path)
           PY
+      - name: Run editorial fail-closed tests
+        run: python tests/test_editorial_gate.py
       - name: Check required pipeline files
         run: |
           test -f scripts/validate_story.py
