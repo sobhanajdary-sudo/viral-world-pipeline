@@ -1,0 +1,35 @@
+name: VIRAL WORLD code checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python scripts
+        run: python -m compileall -q scripts
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in [Path("config/story.example.json"), Path("content/episode-001/story.json")]:
+              json.loads(path.read_text(encoding="utf-8"))
+              print("Valid JSON:", path)
+          PY
+      - name: Check required pipeline files
+        run: |
+          test -f scripts/validate_story.py
+          test -f scripts/generate_narration.py
+          test -f scripts/fetch_commons_media.py
+          test -f scripts/build_short.py
+          test -f scripts/qc.py
+          test -f scripts/upload_youtube.py
