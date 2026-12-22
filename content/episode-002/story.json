@@ -1,0 +1,76 @@
+{
+  "id": "episode-002",
+  "title": "NASA Found a Strange New Structure at the Edge of Our Solar System",
+  "description": "NASA's IMAP mission is revealing new details about the heliosphere. Early observations include a feature researchers call the filament, suggesting the boundary is more complex than a smooth shell. Sources: NASA and NASA Scientific Visualization Studio.",
+  "tags": [
+    "NASA",
+    "space",
+    "science",
+    "solar system",
+    "astronomy",
+    "shorts"
+  ],
+  "category_id": "27",
+  "language": "en",
+  "target_duration_seconds": 54,
+  "made_for_kids": null,
+  "script": "The Sun doesn't just shine on the planets. It sends a constant stream of charged particles into space, creating a vast bubble around our Solar System called the heliosphere. NASA's IMAP spacecraft is now helping scientists map this invisible frontier. In findings announced on December eighth, 2026, researchers described a wispy feature called the filament. It suggests the heliosphere's edge may be rippled and changing, rather than a smooth shell. IMAP detects energetic neutral atoms that can travel through magnetic fields and carry clues from the distant boundary back toward us. These are early mission results, not a final map. But they are giving scientists a sharper picture of the enormous bubble surrounding our cosmic home.",
+  "facts": [
+    {
+      "claim": "The heliosphere is formed by the solar wind and surrounds the Solar System.",
+      "sources": [
+        {
+          "title": "NASA: NASA's IMAP Reveals New Structures at Solar System's Edge",
+          "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+          "publisher": "NASA",
+          "published_at": "2026-12-08",
+          "checked_at": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "claim": "NASA's IMAP findings describe a wispy feature called the filament and suggest a complex heliosphere boundary.",
+      "sources": [
+        {
+          "title": "NASA: NASA's IMAP Reveals New Structures at Solar System's Edge",
+          "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/",
+          "publisher": "NASA",
+          "published_at": "2026-12-08",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "title": "NASA Scientific Visualization Studio mission visualization",
+          "url": "https://svs.gsfc.nasa.gov/5693",
+          "publisher": "NASA Scientific Visualization Studio",
+          "published_at": "2026-12-08",
+          "checked_at": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "claim": "IMAP uses energetic neutral atoms to study the heliosphere.",
+      "sources": [
+        {
+          "title": "NASA multimedia: NASA Finds New Structures at Solar System's Edge",
+          "url": "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+          "publisher": "NASA",
+          "published_at": "2026-12-15",
+          "checked_at": "2026-12-22"
+        }
+      ]
+    }
+  ],
+  "media_queries": [
+    "NASA IMAP spacecraft official mission visualization",
+    "NASA heliosphere solar wind boundary scientific visualization",
+    "solar system heliosphere ripple animation original graphic"
+  ],
+  "media": [],
+  "editorial_review": {
+    "fact_checked": false,
+    "rights_checked": false,
+    "privacy_checked": false,
+    "misleading_content_checked": false,
+    "script_checked": false
+  }
+}
