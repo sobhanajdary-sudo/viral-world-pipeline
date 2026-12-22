@@ -1,5 +1,12 @@
-name: VIRAL WORLD pipeline
+name: VIRAL WORLD pipeline — private draft build
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/viral-world.yml"
+      - "content/episode-001/story.json"
+      - "scripts/**"
+      - "requirements.txt"
   workflow_dispatch:
     inputs:
       episode:
@@ -35,7 +42,7 @@ jobs:
           pip install -r requirements.txt
       - name: Validate episode path
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: |
           if [[ ! "$EPISODE" =~ ^episode-[a-zA-Z0-9_-]+$ ]]; then
             echo "Invalid episode folder name."
@@ -43,27 +50,35 @@ jobs:
           fi
           test -f "content/$EPISODE/story.json"
       - name: Fetch documented open-license media
+        id: fetch_media
         env:
           EPISODE: ${{ inputs.episode }}
         run: python scripts/fetch_commons_media.py --input "content/$EPISODE"
       - name: Generate English narration with Piper
+        id: generate_narration
         env:
           EPISODE: ${{ inputs.episode }}
         run: python scripts/generate_narration.py --input "content/$EPISODE"
       - name: Validate editorial metadata and asset rights
+        id: editorial_gate
+        continue-on-error: true
         env:
           EPISODE: ${{ inputs.episode }}
         run: python scripts/validate_story.py --story "content/$EPISODE/story.json"
-      - name: Build vertical Short
+      - name: Build private draft even when release review is still pending
+        id: build_short
+        if: always() && steps.generate_narration.outcome == 'success' && steps.fetch_media.outcome == 'success'
         env:
           EPISODE: ${{ inputs.episode }}
         run: python scripts/build_short.py --input "content/$EPISODE" --output "dist/$EPISODE.mp4"
       - name: Technical quality control
+        id: technical_qc
+        if: always() && steps.build_short.outcome == 'success'
         env:
           EPISODE: ${{ inputs.episode }}
         run: python scripts/qc.py --video "dist/$EPISODE.mp4" --story "content/$EPISODE/story.json"
       - name: Upload publicly (manual opt-in only)
-        if: inputs.publish == true
+        if: inputs.publish == true && steps.editorial_gate.outcome == 'success' && steps.technical_qc.outcome == 'success'
         env:
           ALLOW_PUBLIC_UPLOAD: "true"
           STORY_JSON: "content/${{ inputs.episode }}/story.json"
@@ -80,5 +95,8 @@ jobs:
           path: |
             dist/
             qc.json
+            content/${{ inputs.episode || 'episode-001' }}/narration.wav
+            content/${{ inputs.episode || 'episode-001' }}/scenes/
+            content/${{ inputs.episode || 'episode-001' }}/story.json
           if-no-files-found: ignore
           retention-days: 7
