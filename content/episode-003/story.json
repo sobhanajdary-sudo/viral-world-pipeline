@@ -13,7 +13,7 @@
   "category_id": "15",
   "language": "en",
   "target_duration_seconds": 54,
-  "made_for_kids": null,
+  "made_for_kids": false,
   "script": "Humpback whales have a thick layer of blubber that helps keep them warm in cold seas. But some migrate from Alaska to the warmer waters around Hawaii. So how do these giants avoid overheating? A study published in December 2026 suggests their enormous flippers and tail flukes may work like radiators. Researchers used thousands of drone images to measure whale body shapes, then modelled how heat could escape. The model estimated that, when blood flow is high, these appendages could account for a large share of a whale's potential heat loss. In colder water, reduced blood flow near those surfaces may help conserve warmth. It's a fascinating temperature-control system—but these are model estimates, not direct measurements from free-swimming whales.",
   "facts": [
     {
@@ -56,10 +56,10 @@
   ],
   "media": [],
   "editorial_review": {
-    "fact_checked": false,
+    "fact_checked": true,
     "rights_checked": false,
-    "privacy_checked": false,
-    "misleading_content_checked": false,
-    "script_checked": false
+    "privacy_checked": true,
+    "misleading_content_checked": true,
+    "script_checked": true
   }
 }
