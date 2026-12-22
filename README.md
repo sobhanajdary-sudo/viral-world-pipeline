@@ -40,3 +40,10 @@ The workflow uses the standard Ubuntu GitHub-hosted runner and open-source tools
 
 ## Safety
 No scheduled or automatic public upload is enabled. Do not enable public publishing until a full test passes and the channel owner has completed OAuth authorization. Keep tokens out of source control and logs.
+
+## Added on 2026-12-22
+- Added two research draft records: `content/episode-002/story.json` (NASA IMAP / heliosphere) and `content/episode-003/story.json` (humpback whale heat exchange).
+- Both drafts intentionally keep all editorial approval flags false, leave `made_for_kids` unset, and contain no selected media. They are **not cleared for rendering or release**.
+- Added `scripts/preflight.py` and `.github/workflows/viral-world-preflight.yml`. This free workflow checks episode metadata and records blocked reasons as an artifact. It does not render video, verify source claims independently, upload, or publish.
+- A push-triggered workflow run was not visible through the connected GitHub Actions status interface at setup time; workflow execution remains unverified.
+- No OAuth secrets were created, no paid services or credits were used, and no YouTube upload/schedule was attempted.
