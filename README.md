@@ -14,7 +14,7 @@ A quality-gated workflow for 45–60 second English YouTube Shorts (1080×1920).
 ## Not yet autonomous
 - Episode scripts and factual claims still require research and human verification.
 - Editorial review flags must only be set after the corresponding review is actually completed.
-- Current episode-001 is intentionally a placeholder and will fail validation.
+- Episode-001 is now a researched Moon laser-ranging draft with NASA sources; it remains blocked until media and rights review are completed.
 - OAuth authorization and GitHub Actions secrets are not confirmed.
 - Scheduled twice-daily production and publishing are not enabled until research, editorial review, OAuth, and a successful end-to-end test are complete.
 
@@ -42,8 +42,8 @@ The workflow uses the standard Ubuntu GitHub-hosted runner and open-source tools
 No scheduled or automatic public upload is enabled. Do not enable public publishing until a full test passes and the channel owner has completed OAuth authorization. Keep tokens out of source control and logs.
 
 ## Added on 2026-12-22
-- Added two research draft records: `content/episode-002/story.json` (NASA IMAP / heliosphere) and `content/episode-003/story.json` (humpback whale heat exchange).
-- Both drafts intentionally keep all editorial approval flags false, leave `made_for_kids` unset, and contain no selected media. They are **not cleared for rendering or release**.
+- Added three researched English Shorts drafts: `content/episode-001/story.json` (Moon recession measured by laser ranging), `content/episode-002/story.json` (NASA IMAP / heliosphere), and `content/episode-003/story.json` (humpback whale heat exchange).
+- Source, script, privacy, and misleading-content checks have been recorded for all three drafts. Rights approval remains false, no media assets are selected, and `made_for_kids` is explicitly false. They are **not cleared for rendering or release**.
 - Added `scripts/preflight.py` and `.github/workflows/viral-world-preflight.yml`. This free workflow checks episode metadata and records blocked reasons as an artifact. It does not render video, verify source claims independently, upload, or publish.
-- A push-triggered workflow run was not visible through the connected GitHub Actions status interface at setup time; workflow execution remains unverified.
+- The free preflight workflow completed successfully on its initial run and produced a report artifact. Its latest run after the three story updates is being checked; earlier rapid pushes caused superseded runs to be cancelled by the workflow concurrency rule.
 - No OAuth secrets were created, no paid services or credits were used, and no YouTube upload/schedule was attempted.
