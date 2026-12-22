@@ -22,7 +22,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: viral-world-${{ github.ref }}-${{ inputs.episode }}
+  group: viral-world-${{ github.ref }}-${{ inputs.episode || 'episode-001' }}
   cancel-in-progress: false
 jobs:
   build-and-check:
@@ -51,38 +51,40 @@ jobs:
           test -f "content/$EPISODE/story.json"
       - name: Fetch documented open-license media
         id: fetch_media
+        continue-on-error: true
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: python scripts/fetch_commons_media.py --input "content/$EPISODE"
       - name: Generate English narration with Piper
         id: generate_narration
+        continue-on-error: true
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: python scripts/generate_narration.py --input "content/$EPISODE"
       - name: Validate editorial metadata and asset rights
         id: editorial_gate
         continue-on-error: true
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: python scripts/validate_story.py --story "content/$EPISODE/story.json"
       - name: Build private draft even when release review is still pending
         id: build_short
         if: always() && steps.generate_narration.outcome == 'success' && steps.fetch_media.outcome == 'success'
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: python scripts/build_short.py --input "content/$EPISODE" --output "dist/$EPISODE.mp4"
       - name: Technical quality control
         id: technical_qc
         if: always() && steps.build_short.outcome == 'success'
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || 'episode-001' }}
         run: python scripts/qc.py --video "dist/$EPISODE.mp4" --story "content/$EPISODE/story.json"
       - name: Upload publicly (manual opt-in only)
         if: inputs.publish == true && steps.editorial_gate.outcome == 'success' && steps.technical_qc.outcome == 'success'
         env:
           ALLOW_PUBLIC_UPLOAD: "true"
-          STORY_JSON: "content/${{ inputs.episode }}/story.json"
-          VIDEO_FILE: "dist/${{ inputs.episode }}.mp4"
+          STORY_JSON: "content/${{ inputs.episode || 'episode-001' }}/story.json"
+          VIDEO_FILE: "dist/${{ inputs.episode || 'episode-001' }}.mp4"
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
@@ -91,7 +93,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: viral-world-${{ inputs.episode }}
+          name: viral-world-${{ inputs.episode || 'episode-001' }}
           path: |
             dist/
             qc.json
