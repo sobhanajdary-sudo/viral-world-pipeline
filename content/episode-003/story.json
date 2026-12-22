@@ -1,0 +1,65 @@
+{
+  "id": "episode-003",
+  "title": "How Humpback Whales May Use Their Fins to Beat the Heat",
+  "description": "A 2026 study models how humpback whale flippers and tail flukes may help release body heat in warm waters and conserve it in colder seas. The key heat-loss estimate is model-based, not a direct field measurement.",
+  "tags": [
+    "humpback whale",
+    "wildlife",
+    "ocean",
+    "animal science",
+    "nature",
+    "shorts"
+  ],
+  "category_id": "15",
+  "language": "en",
+  "target_duration_seconds": 54,
+  "made_for_kids": null,
+  "script": "Humpback whales have a thick layer of blubber that helps keep them warm in cold seas. But some migrate from Alaska to the warmer waters around Hawaii. So how do these giants avoid overheating? A study published in December 2026 suggests their enormous flippers and tail flukes may work like radiators. Researchers used thousands of drone images to measure whale body shapes, then modelled how heat could escape. The model estimated that, when blood flow is high, these appendages could account for a large share of a whale's potential heat loss. In colder water, reduced blood flow near those surfaces may help conserve warmth. It's a fascinating temperature-control system—but these are model estimates, not direct measurements from free-swimming whales.",
+  "facts": [
+    {
+      "claim": "A peer-reviewed 2026 study modelled the heat-loss potential of humpback whale appendages.",
+      "sources": [
+        {
+          "title": "Gough et al., Hot wings: the impact of large appendages on the heat loss potential and migratory decision-making of humpback whales",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43165988/",
+          "publisher": "Journal of Experimental Biology / PubMed",
+          "published_at": "2026-12-01",
+          "checked_at": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "claim": "The researchers used nearly six thousand drone images and modelled the role of flippers and tail flukes in heat exchange.",
+      "sources": [
+        {
+          "title": "Whales may be overheating: colossal fin radiators",
+          "url": "https://www.soest.hawaii.edu/soestwp/announce/news/whales-overheating-colossal-fin-radiators/",
+          "publisher": "University of Hawaiʻi at Mānoa",
+          "published_at": "2026-12-10",
+          "checked_at": "2026-12-22"
+        },
+        {
+          "title": "Humpback whales' fins may act like radiators",
+          "url": "https://www.hawaii.edu/news/2026/12/11/humpback-whales-fins-radiators/",
+          "publisher": "University of Hawaiʻi System News",
+          "published_at": "2026-12-11",
+          "checked_at": "2026-12-22"
+        }
+      ]
+    }
+  ],
+  "media_queries": [
+    "licensed humpback whale flipper underwater close-up",
+    "licensed humpback whale tail flukes underwater",
+    "Alaska to Hawaii humpback whale migration map original animation",
+    "original whale blood flow heat exchange diagram"
+  ],
+  "media": [],
+  "editorial_review": {
+    "fact_checked": false,
+    "rights_checked": false,
+    "privacy_checked": false,
+    "misleading_content_checked": false,
+    "script_checked": false
+  }
+}
