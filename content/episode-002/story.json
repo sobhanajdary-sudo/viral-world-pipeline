@@ -13,7 +13,7 @@
   "category_id": "27",
   "language": "en",
   "target_duration_seconds": 54,
-  "made_for_kids": null,
+  "made_for_kids": false,
   "script": "The Sun doesn't just shine on the planets. It sends a constant stream of charged particles into space, creating a vast bubble around our Solar System called the heliosphere. NASA's IMAP spacecraft is now helping scientists map this invisible frontier. In findings announced on December eighth, 2026, researchers described a wispy feature called the filament. It suggests the heliosphere's edge may be rippled and changing, rather than a smooth shell. IMAP detects energetic neutral atoms that can travel through magnetic fields and carry clues from the distant boundary back toward us. These are early mission results, not a final map. But they are giving scientists a sharper picture of the enormous bubble surrounding our cosmic home.",
   "facts": [
     {
@@ -67,10 +67,10 @@
   ],
   "media": [],
   "editorial_review": {
-    "fact_checked": false,
+    "fact_checked": true,
     "rights_checked": false,
-    "privacy_checked": false,
-    "misleading_content_checked": false,
-    "script_checked": false
+    "privacy_checked": true,
+    "misleading_content_checked": true,
+    "script_checked": true
   }
 }
