@@ -1,0 +1,42 @@
+name: VIRAL WORLD — Free preflight
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "content/**/story.json"
+      - "scripts/preflight.py"
+      - ".github/workflows/viral-world-preflight.yml"
+  pull_request:
+    paths:
+      - "content/**/story.json"
+      - "scripts/preflight.py"
+      - ".github/workflows/viral-world-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viral-world-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate episode metadata and editorial gates
+        run: python scripts/preflight.py
+      - name: Save preflight report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viral-world-preflight-report
+          path: preflight-report.json
+          if-no-files-found: warn
+          retention-days: 14
