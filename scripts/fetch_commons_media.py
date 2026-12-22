@@ -16,7 +16,7 @@ def meta_search(q):
  data=json.loads(fetch("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)).decode())
  return list(data.get("query",{}).get("pages",{}).values())
 def clean(v):return re.sub(r"<[^>]+>"," ",str(v or "")).strip()
-def licnorm(v):return re.sub(r"\\s+"," ",clean(v).lower()).replace("creative commons","cc")
+def licnorm(v):return re.sub(r"\s+"," ",clean(v).lower()).replace("creative commons","cc")
 allowed=("public domain","cc0","cc by 4.0","cc by-sa 4.0")
 def add_file(url,source,creator,license_name,license_url,query,filename):
  if source in seen:return False
