@@ -18,6 +18,13 @@ if not audio.is_file() or not scenes:
 target = float(story.get("target_duration_seconds", 52))
 if not 45 <= target <= 60:
     sys.exit("Target duration must be 45–60 seconds.")
+# Fit narration to the target without appending silence.
+probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+    "format=duration", "-of", "json", str(audio)], text=True))
+audio_duration = float(probe["format"]["duration"])
+tempo = audio_duration / target
+if not 0.85 <= tempo <= 1.20:
+    sys.exit(f"Narration duration {audio_duration:.1f}s cannot fit {target:.1f}s without unnatural pacing.")
 out.parent.mkdir(parents=True, exist_ok=True)
 
 # Render each still as a genuine 30-fps video segment. The previous concat-image
@@ -54,7 +61,7 @@ with tempfile.TemporaryDirectory() as td:
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
         "-f", "concat", "-safe", "0", "-i", str(concat), "-i", str(audio),
         "-map", "0:v:0", "-map", "1:a:0",
-        "-af", "atempo=0.74,apad", "-t", f"{target:.2f}",
+        "-af", f"atempo={tempo:.6f}", "-t", f"{target:.2f}",
         "-r", "30", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
         "-movflags", "+faststart", str(out),
     ]
