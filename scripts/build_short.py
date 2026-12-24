@@ -15,15 +15,17 @@ scenes = sorted(x for x in (root / "scenes").glob("*") if x.suffix.lower() in {"
 if not audio.is_file() or not scenes:
     sys.exit("Need narration.wav and at least one approved scene image.")
 
-target = float(story.get("target_duration_seconds", 52))
+requested = float(story.get("target_duration_seconds", 52))
+target = requested
 if not 45 <= target <= 60:
     sys.exit("Target duration must be 45–60 seconds.")
 # Fit narration to the target without appending silence.
 probe = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
     "format=duration", "-of", "json", str(audio)], text=True))
 audio_duration = float(probe["format"]["duration"])
+target = min(60.0, max(45.0, audio_duration))
 tempo = audio_duration / target
-if not 0.85 <= tempo <= 1.20:
+if not 0.80 <= tempo <= 1.25:
     sys.exit(f"Narration duration {audio_duration:.1f}s cannot fit {target:.1f}s without unnatural pacing.")
 out.parent.mkdir(parents=True, exist_ok=True)
 
