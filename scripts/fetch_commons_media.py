@@ -34,10 +34,10 @@ for q in queries:
  tokens={x for x in re.findall(r"[a-z0-9]+",str(q).lower()) if len(x)>4 and x not in {"wikimedia","commons","public","domain","close","image","photo","illustration","view","from","with"}}
  added=False
  for page in pages:
-  info=(page.get("imageinfo") or [{}])[0];m=info.get("extmetadata",{});title=page.get("title","").lower()
-  if not any(t in title for t in tokens):continue
+  info=(page.get("imageinfo") or [{}])[0];m=info.get("extmetadata",{});title=page.get("title","")
+  if not any(t in title.lower() for t in tokens):continue
   license_name=licnorm(m.get("LicenseShortName",{}).get("value",""))
-  if not any(license_name.startswith(x) for x in allowed):continue
+  if license_name not in allowed:continue
   license_url=clean(m.get("LicenseUrl",{}).get("value",""))
   if not license_url.startswith("https://"):
    if license_name=="cc0":license_url="https://creativecommons.org/publicdomain/zero/1.0/"
