@@ -1,10 +1,10 @@
-name: VIRAL WORLD pipeline — private draft build
+name: VIRAL WORLD pipeline — quality-gated build
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/viral-world.yml"
-      - "content/episode-001/story.json"
+      - "content/**/story.json"
       - "scripts/**"
       - "requirements.txt"
   workflow_dispatch:
@@ -89,6 +89,16 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/upload_youtube.py
+      - name: Enforce quality gate
+        if: always()
+        env:
+          EDITORIAL: ${{ steps.editorial_gate.outcome }}
+          TECHNICAL: ${{ steps.technical_qc.outcome }}
+        run: |
+          if [[ "$EDITORIAL" != success || "$TECHNICAL" != success ]]; then
+            echo "Release blocked: editorial=$EDITORIAL technical=$TECHNICAL"
+            exit 1
+          fi
       - name: Save rendered video and QC report
         if: always()
         uses: actions/upload-artifact@v4
